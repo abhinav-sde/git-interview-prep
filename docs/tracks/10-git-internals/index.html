@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="10_Git_Internals" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>10_Git_Internals — Git Interview Prep</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Git Interview Prep</span>
+          <span class="brand-tagline">Basics · Internals · Workflow</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../01-git-basics/index.html" title="01_Git_Basics">T1</a></li><li><a class="nav-link" href="../02-branching-and-merging/index.html" title="02_Branching_and_Merging">T2</a></li><li><a class="nav-link" href="../03-remote-repositories/index.html" title="03_Remote_Repositories">T3</a></li><li><a class="nav-link" href="../04-github-concepts/index.html" title="04_GitHub_Concepts">T4</a></li><li><a class="nav-link" href="../05-undoing-changes/index.html" title="05_Undoing_Changes">T5</a></li><li><a class="nav-link" href="../06-git-staging-and-history/index.html" title="06_Git_Staging_and_History">T6</a></li><li><a class="nav-link" href="../07-advanced-git-commands/index.html" title="07_Advanced_Git_Commands">T7</a></li><li><a class="nav-link" href="../08-rebasing-concepts/index.html" title="08_Rebasing_Concepts">T8</a></li><li><a class="nav-link" href="../09-collaboration-workflow/index.html" title="09_Collaboration_Workflow">T9</a></li><li><a class="nav-link active" href="./index.html" title="10_Git_Internals">T10</a></li><li><a class="nav-link" href="../11-performance-and-large-projects/index.html" title="11_Performance_and_Large_Projects">T11</a></li><li><a class="nav-link" href="../12-security/index.html" title="12_Security">T12</a></li><li><a class="nav-link" href="../13-real-world-scenarios/index.html" title="13_Real_World_Scenarios">T13</a></li><li><a class="nav-link" href="../14-advanced-github-questions/index.html" title="14_Advanced_GitHub_Questions">T14</a></li><li><a class="nav-link" href="../15-architecture-level-questions/index.html" title="15_Architecture_Level_Questions">T15</a></li><li><a class="nav-link" href="../overview/index.html" title="Overview">T16</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../01-git-basics/index.html">01_Git_Basics</a></li><li><a class="mobile-nav-link" href="../02-branching-and-merging/index.html">02_Branching_and_Merging</a></li><li><a class="mobile-nav-link" href="../03-remote-repositories/index.html">03_Remote_Repositories</a></li><li><a class="mobile-nav-link" href="../04-github-concepts/index.html">04_GitHub_Concepts</a></li><li><a class="mobile-nav-link" href="../05-undoing-changes/index.html">05_Undoing_Changes</a></li><li><a class="mobile-nav-link" href="../06-git-staging-and-history/index.html">06_Git_Staging_and_History</a></li><li><a class="mobile-nav-link" href="../07-advanced-git-commands/index.html">07_Advanced_Git_Commands</a></li><li><a class="mobile-nav-link" href="../08-rebasing-concepts/index.html">08_Rebasing_Concepts</a></li><li><a class="mobile-nav-link" href="../09-collaboration-workflow/index.html">09_Collaboration_Workflow</a></li><li><a class="mobile-nav-link active" href="./index.html">10_Git_Internals</a></li><li><a class="mobile-nav-link" href="../11-performance-and-large-projects/index.html">11_Performance_and_Large_Projects</a></li><li><a class="mobile-nav-link" href="../12-security/index.html">12_Security</a></li><li><a class="mobile-nav-link" href="../13-real-world-scenarios/index.html">13_Real_World_Scenarios</a></li><li><a class="mobile-nav-link" href="../14-advanced-github-questions/index.html">14_Advanced_GitHub_Questions</a></li><li><a class="mobile-nav-link" href="../15-architecture-level-questions/index.html">15_Architecture_Level_Questions</a></li><li><a class="mobile-nav-link" href="../overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <span>10_Git_Internals</span></p>
+        <div class="page-banner"><p class="kicker">Track</p><h1>10_Git_Internals</h1><p class="dek">1 notes in this track.</p></div>
+        <div class="note-list"><a class="note-row" href="../../notes/10-git-internals-git-internals/index.html"><strong>Git Internals: Interview Questions and Answers</strong><small>10_Git_Internals/Git_Internals.md</small></a></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Git Interview Prep is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Git Basics: Interview Questions and Answers","track":"01_Git_Basics","text":"# Git Basics: Interview Questions and Answers ## 1. What is Git? Git is a **Distributed Version Control System (DVCS)** used to track changes in source code during software develop","url":"../../notes/01-git-basics-git-basics/index.html"},{"title":"Branching and Merging: Interview Questions and Answers","track":"02_Branching_and_Merging","text":"# Branching and Merging: Interview Questions and Answers ## 1. What is Branching in Git? Branching means you diverge from the main line of development and continue to do work witho","url":"../../notes/02-branching-and-merging-branching-and-merging/index.html"},{"title":"Remote Repositories: Interview Questions and Answers","track":"03_Remote_Repositories","text":"# Remote Repositories: Interview Questions and Answers ## 1. What is a Remote Repository? A remote repository is a version of your project that is hosted on the internet or a netwo","url":"../../notes/03-remote-repositories-remote-repositories/index.html"},{"title":"GitHub Concepts: Interview Questions and Answers","track":"04_GitHub_Concepts","text":"# GitHub Concepts: Interview Questions and Answers ## 1. What is GitHub? GitHub is a web-based platform used for version control and collaboration. It uses Git for its core version","url":"../../notes/04-github-concepts-github-concepts/index.html"},{"title":"Undoing Changes: Interview Questions and Answers","track":"05_Undoing_Changes","text":"# Undoing Changes: Interview Questions and Answers ## 1. Difference between `git reset` and `git revert` - **`git reset`**: Moves the branch pointer backward. It effectively delete","url":"../../notes/05-undoing-changes-undoing-changes/index.html"},{"title":"Git Staging & History: Interview Questions and Answers","track":"06_Git_Staging_and_History","text":"# Git Staging & History: Interview Questions and Answers ## 1. What is the Staging Area workflow? The staging area (index) acts as a buffer between your working directory and your ","url":"../../notes/06-git-staging-and-history-staging-and-history/index.html"},{"title":"Advanced Git Commands: Interview Questions and Answers","track":"07_Advanced_Git_Commands","text":"# Advanced Git Commands: Interview Questions and Answers ## 1. What is `git stash`? `git stash` temporarily shelves (or \"stashes\") changes you've made to your working copy so you c","url":"../../notes/07-advanced-git-commands-advanced-git-commands/index.html"},{"title":"Rebasing Concepts: Interview Questions and Answers","track":"08_Rebasing_Concepts","text":"# Rebasing Concepts: Interview Questions and Answers ## 1. What is Rebasing? Rebasing is the process of moving or combining a sequence of commits to a new base commit. From a conte","url":"../../notes/08-rebasing-concepts-rebasing-concepts/index.html"},{"title":"Collaboration Workflow: Interview Questions and Answers","track":"09_Collaboration_Workflow","text":"# Collaboration Workflow: Interview Questions and Answers ## 1. What is Git Flow? Git Flow is a legacy but popular branching model that uses: - `master/main` for production code. -","url":"../../notes/09-collaboration-workflow-collaboration-workflow/index.html"},{"title":"Git Internals: Interview Questions and Answers","track":"10_Git_Internals","text":"# Git Internals: Interview Questions and Answers ## 1. How does Git store data internally? Git is essentially a **content-addressable filesystem**. It stores data as objects in the","url":"../../notes/10-git-internals-git-internals/index.html"},{"title":"Performance & Large Projects: Interview Questions and Answers","track":"11_Performance_and_Large_Projects","text":"# Performance & Large Projects: Interview Questions and Answers ## 1. What is Shallow Clone? A shallow clone (`git clone --depth 1`) downloads only the most recent commit of a repo","url":"../../notes/11-performance-and-large-projects-performance-and-large-projects/index.html"},{"title":"Security in Git: Interview Questions and Answers","track":"12_Security","text":"# Security in Git: Interview Questions and Answers ## 1. What is Commit Signing? Wait, wait. Commit signing is the process of using a cryptographic key to verify that a commit actu","url":"../../notes/12-security-security/index.html"},{"title":"Real-World Scenario Questions: Interview Questions and Answers","track":"13_Real_World_Scenarios","text":"# Real-World Scenario Questions: Interview Questions and Answers ## 1. You committed sensitive data. What do you do? 1. **Rotate the secret immediately**: Assume it is compromised.","url":"../../notes/13-real-world-scenarios-real-world-scenarios/index.html"},{"title":"Advanced GitHub Questions: Interview Questions and Answers","track":"14_Advanced_GitHub_Questions","text":"# Advanced GitHub Questions: Interview Questions and Answers ## 1. What are GitHub Actions runners? A runner is the application that executes a job from a GitHub Actions workflow. ","url":"../../notes/14-advanced-github-questions-advanced-github-questions/index.html"},{"title":"Architecture-Level Questions: Interview Questions and Answers (Senior Level)","track":"15_Architecture_Level_Questions","text":"# Architecture-Level Questions: Interview Questions and Answers (Senior Level) ## 1. How do you design a Git workflow for a large team? A robust workflow for a large team should pr","url":"../../notes/15-architecture-level-questions-architecture-level/index.html"},{"title":"Git Interview Questions & Workflow Guide","track":"Overview","text":"# Git Interview Questions & Workflow Guide Welcome to the Git Interview Questions repository. This guide covers version control fundamentals through internals, rebasing, collaborat","url":"../../notes/readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
